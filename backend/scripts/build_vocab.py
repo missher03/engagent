@@ -48,7 +48,7 @@ def main() -> None:
     content = {}
     if vocab_data.CONTENT.exists():
         content = json.loads(vocab_data.CONTENT.read_text(encoding="utf-8"))
-    have = {k.lower() for k in content}
+    have = set(vocab_data.load_content())  # gồm cả nội dung soạn sẵn đi kèm code
 
     jobs, seen = [], set()
     for c in vocab_data.parse_taxonomy():

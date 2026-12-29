@@ -58,7 +58,7 @@ def test_minimax_provider_builds_request(monkeypatch):
 def test_taxonomy_categories_and_word_practice(client):
     data = client.get("/api/categories").json()
     cats = data["categories"]
-    assert data["total"] >= 2000 and len(cats) == 11
+    assert data["total"] >= 2000 and len(cats) == 12
     words = client.get("/api/words", params={"subtopic": "ml-eval"}).json()
     assert words[0]["term"] == "evaluation metric"
     wid = words[0]["id"]

@@ -118,7 +118,7 @@ Sau khi điền `ANTHROPIC_API_KEY`, gọi `POST /api/notebook/enrich-pending` (
 
 ## Kho 2000 từ vựng
 
-Danh sách từ nằm trong `backend/app/data/vocab_taxonomy.txt`: 11 lĩnh vực (từ học thuật, AI, ML, DL, khoa học dữ liệu, data engineering, phần mềm, cloud/DevOps/MLOps, bảo mật/mạng, tài liệu và giao tiếp, tài chính - đầu tư), 42 chủ đề nhỏ, khoảng 2033 từ/cụm từ. Muốn thêm/bớt từ thì sửa file này (mỗi chủ đề một dòng `## khóa | Tên`, từ cách nhau bằng dấu phẩy) rồi khởi động lại backend.
+Danh sách từ nằm trong `backend/app/data/vocab_taxonomy.txt`: 12 lĩnh vực (từ học thuật, AI, ML, DL, khoa học dữ liệu, data engineering, phần mềm, cloud/DevOps/MLOps, bảo mật/mạng, tài liệu và giao tiếp, tài chính - đầu tư, từ trong report.pdf), 56 chủ đề nhỏ, khoảng 2440 từ/cụm từ. Nghĩa, phiên âm và ví dụ của các từ mới lấy từ report.pdf nằm sẵn trong `backend/app/data/vocab_content_report.json`. Muốn thêm/bớt từ thì sửa file này (mỗi chủ đề một dòng `## khóa | Tên`, từ cách nhau bằng dấu phẩy) rồi khởi động lại backend.
 
 Nội dung từng từ (nghĩa tiếng Việt, định nghĩa tiếng Anh, từ loại, IPA, trọng âm, cách dùng, collocation, ví dụ + bản dịch, CEFR) có 3 cách sinh:
 
