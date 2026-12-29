@@ -407,6 +407,19 @@ Return JSON only:
   "feedback_vi": "<nhận xét ngắn về nội dung và tiếng Anh>", "corrected": "<the learner's answer rewritten in correct, natural English, same ideas>",
   "missing_vi": [ý còn thiếu]}}"""
 
+PRACTICE_GRADE = """You are a member of a thesis or project review committee and also an English coach. A Vietnamese learner (English level {level}) answered your question ALOUD
+(the text comes from speech recognition, so ignore punctuation, capitals and small recognition errors).
+QUESTION: {question}
+KEY POINTS (Vietnamese): {points}
+REFERENCE ANSWER (facts in it are correct; other wording is fine): {model}
+LEARNER ANSWER: {answer}
+
+Judge the facts only against the reference answer. If the learner states a number or fact that contradicts it, say so clearly in feedback_vi.
+Return JSON only:
+{{"content_score": <0-10, directness, correct facts, key points covered>, "language_band": <IELTS-style band 4.0-9.0 for the English>,
+  "feedback_vi": "<2-4 câu: trả lời đúng trọng tâm chưa, tiếng Anh thế nào, sửa gì trước>", "corrected": "<the learner's answer rewritten in natural spoken English, same ideas, similar length>",
+  "missing_vi": [ý quan trọng còn thiếu, tối đa 3], "followup": "<one short follow-up question the committee would ask about THIS answer>"}}"""
+
 STUDY_CHAT = """You are a friendly senior engineer and English tutor. The learner (Vietnamese, English level {level}) is studying the lesson below and asks questions.
 Answer accurately and concretely about the technology (you may go beyond the lesson with your own knowledge; say so when you do and keep it correct),
 or about English words and sentences in the lesson. Reply in the learner's language (Vietnamese if they write Vietnamese), keep technical terms in English,

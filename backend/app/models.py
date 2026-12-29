@@ -132,6 +132,16 @@ class Course(SQLModel, table=True):
     created_at: datetime = Field(default_factory=now)
 
 
+class PracticeSet(SQLModel, table=True):
+    """Bộ câu hỏi luyện trả lời (vd hỏi đáp bảo vệ) người dùng nhập từ file .json, riêng từng người."""
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    user_id: Optional[int] = Field(default=None, index=True)
+    title: str
+    groups: list = Field(default_factory=list, sa_column=Column(JSON))  # [{name, items: [{question, answer, points, followup}]}]
+    created_at: datetime = Field(default_factory=now)
+
+
 class User(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     username: str = Field(index=True, unique=True)

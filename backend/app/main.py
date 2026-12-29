@@ -15,7 +15,7 @@ from .config import get_settings
 from .db import engine, init_db
 from .models import User, Word
 from .scoping import current_user_id
-from .routers import auth, coach, exam, learn, speech, study, vocab, writing
+from .routers import auth, coach, exam, learn, practice, speech, study, vocab, writing
 from .services.tts import audio_dir
 from .services.vocab_data import sync_words
 
@@ -101,6 +101,7 @@ app.include_router(coach.router)
 app.include_router(exam.router)
 app.include_router(writing.router)
 app.include_router(study.router)
+app.include_router(practice.router)
 app.mount("/audio", StaticFiles(directory=audio_dir()), name="audio")
 
 

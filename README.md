@@ -44,6 +44,7 @@ engagent/
 | Viết | `/writing` | Claude Sonnet chấm theo rubric 4 tiêu chí |
 | Nói | `/speaking` | Azure (nói tự do) + Claude Sonnet chấm |
 | Hỏi đáp | `/examiner` | LLM đóng vai người hỏi sau bài thuyết trình kỹ thuật, đọc câu hỏi thành tiếng |
+| Hỏi đáp bảo vệ | `/speaking` (tab) | nhập bộ luyện `.json` (định dạng: `backend/app/routers/practice.py`), LLM chấm từng câu trả lời |
 | Hồ sơ | `/profile` | đề tài, tóm tắt luận văn, ngày bảo vệ |
 
 ## Chạy trên máy
