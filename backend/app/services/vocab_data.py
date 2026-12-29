@@ -11,7 +11,8 @@ from ..models import Word
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 TAXONOMY = DATA / "vocab_taxonomy.txt"
-CONTENT = DATA / "vocab_content.json"
+CONTENT = DATA / "vocab_content.json"  # do scripts/build_vocab.py sinh trên máy, không có trong git
+CONTENT_BUNDLED = DATA / "vocab_content_report.json"  # soạn sẵn cho nhóm "rpt" (từ trong report.pdf), đi kèm code
 CONTENT_FIELDS = (
     "meaning_vi", "definition_en", "part_of_speech", "ipa", "stress",
     "usage_vi", "collocations", "example", "example_vi", "cefr",
@@ -69,9 +70,12 @@ def term_index(categories: list[dict]) -> dict[str, dict]:
 
 
 def load_content() -> dict[str, dict]:
-    if not CONTENT.exists():
-        return {}
-    return {k.lower(): v for k, v in json.loads(CONTENT.read_text(encoding="utf-8")).items()}
+    """Gộp nội dung soạn sẵn trong git với nội dung sinh trên máy (bản trên máy được ưu tiên)."""
+    out: dict[str, dict] = {}
+    for path in (CONTENT_BUNDLED, CONTENT):
+        if path.exists():
+            out.update({k.lower(): v for k, v in json.loads(path.read_text(encoding="utf-8")).items()})
+    return out
 
 
 def is_mock(value) -> bool:
