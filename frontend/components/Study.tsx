@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, post, speakSeq } from "@/lib/api";
 import Icon from "./Icon";
+import ImportPack from "./ImportPack";
 
 type LessonMeta = { title: string; focus: string; key_points: string[]; ready: boolean; done: boolean; score: number | null };
 type Course = { id: number; topic: string; title: string; level: string; goal: string; summary_vi: string; sources: { title: string; url: string }[]; lessons: LessonMeta[]; created_at: string };
@@ -16,7 +17,7 @@ type Msg = { role: "user" | "coach"; content: string };
 const LEVELS = ["B1", "B2", "C1"];
 const GOALS: [string, string][] = [["overview", "Hiểu tổng quan"], ["deep", "Đi sâu kỹ thuật"], ["interview", "Chuẩn bị phỏng vấn"]];
 const IDEAS = ["Apache Kafka", "Google Cloud Platform", "Kubernetes", "Vector database", "Retrieval-augmented generation", "Transformer architecture", "Docker", "MLOps", "Data lakehouse", "Reinforcement learning", "Microservices", "PostgreSQL indexing"];
-const GOAL_NAME = Object.fromEntries(GOALS);
+const GOAL_NAME: Record<string, string> = { ...Object.fromEntries(GOALS), defense: "Luyện bảo vệ" };
 
 // ---------- Tra từ khi bấm vào chữ ----------
 function useLookup() {
@@ -307,7 +308,7 @@ function CourseView({ course, onBack, onOpen, onDelete }: { course: Course; onBa
         </div>
         <p>{course.summary_vi}</p>
         <div className="progress"><span style={{ width: `${(done / course.lessons.length) * 100}%` }} /></div>
-        <p className="muted small">Đã học {done}/{course.lessons.length} bài{course.sources.length > 0 ? ` · ${course.sources.length} nguồn: ${course.sources.map((s) => s.title).join(", ")}` : " · không có nguồn ngoài, AI dùng kiến thức sẵn có"}</p>
+        <p className="muted small">Đã học {done}/{course.lessons.length} bài{course.sources.length > 0 ? ` · ${course.sources.length} nguồn: ${course.sources.map((s) => s.title).join(", ")}` : course.goal === "defense" ? " · nội dung soạn sẵn" : " · không có nguồn ngoài, AI dùng kiến thức sẵn có"}</p>
       </div>
       {course.lessons.map((l, i) => (
         <div key={i} className="card lesson-row" onClick={() => onOpen(i)}>
@@ -377,7 +378,7 @@ export default function Study() {
         {err && <p className="error">{err}</p>}
       </div>
 
-      <h2>Thư viện của bạn</h2>
+      <div className="row" style={{ justifyContent: "space-between" }}><h2>Thư viện của bạn</h2><ImportPack onDone={load} /></div>
       {courses.length === 0 ? <p className="muted">Chưa có khóa nào. Gõ một chủ đề ở trên để bắt đầu.</p> : (
         <div className="grid">
           {courses.map((c) => { const d = c.lessons.filter((l) => l.done).length; return (

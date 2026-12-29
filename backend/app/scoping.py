@@ -14,7 +14,7 @@ from . import models
 current_user_id: ContextVar[Optional[int]] = ContextVar("current_user_id", default=None)
 
 SCOPED = (models.Card, models.ReviewLog, models.Lesson, models.Attempt, models.Profile,
-          models.ExamItem, models.Course, models.WordLookup)
+          models.ExamItem, models.Course, models.WordLookup, models.PracticeSet)
 
 
 @event.listens_for(OrmSession, "do_orm_execute")
